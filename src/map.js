@@ -1343,12 +1343,12 @@ class Map extends OpenLayersMap {
             // The report is ready. Open it by changing the window location.
             if (mfResp.status !== 'error') {
               window.location.href = pm.getReportUrl(ref);
-              if (callback !== undefined) {
+              if (callback !== undefined && callback !== null) {
                 callback.call(this, mfResp.status);
               }
             } else {
               console.log(mfResp.error);
-              if (callback !== undefined) {
+              if (callback !== undefined && callback !== null) {
                 callback.call(this, mfResp.status);
               }
             }

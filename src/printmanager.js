@@ -485,8 +485,8 @@ encodeVectorLayer_(arr, layer, resolution) {
         styleData = styleFunction.call(layer, originalFeature, resolution);
       }
     }
-    console.assert(originalFeature.getGeometry() !== null)
-    if (originalFeature.getGeometry().getType() === 'Circle') {
+    console.assert(originalFeature.getGeometry() !== null, "a feature without geometry is not supported");
+    if (originalFeature.getGeometry() !== null && originalFeature.getGeometry().getType() === 'Circle') {
       originalFeature.setGeometry(fromCircle(originalFeature.getGeometry(), 64));
     }
     var origGeojsonFeature = geojsonFormat.writeFeatureObject(originalFeature);
@@ -496,7 +496,6 @@ encodeVectorLayer_(arr, layer, resolution) {
      */
     var styles = (styleData !== null && !Array.isArray(styleData)) ?
       [styleData] : styleData;
-    console.assert(Array.isArray(styles));
 
     if (styles !== null && styles.length > 0) {
       var isOriginalFeatureAdded = false;
