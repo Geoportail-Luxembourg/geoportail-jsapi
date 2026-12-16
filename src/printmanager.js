@@ -485,6 +485,7 @@ encodeVectorLayer_(arr, layer, resolution) {
         styleData = styleFunction.call(layer, originalFeature, resolution);
       }
     }
+    console.assert(originalFeature.getGeometry() !== null)
     if (originalFeature.getGeometry().getType() === 'Circle') {
       originalFeature.setGeometry(fromCircle(originalFeature.getGeometry(), 64));
     }
